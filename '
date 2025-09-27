@@ -1,0 +1,32 @@
+#include <SDL2/SDL.h>
+#include <math.h>
+#include <memory.h>
+#include <stdio.h>
+#include <unistd.h>
+ 
+#undef main
+#define screenW 800
+#define screenH 600
+
+SDL_Renderer* renderer;
+
+int main()
+{
+	SDL_Init(SDL_INIT_VIDEO);
+	SDL_Window* mainWin = SDL_CreateWindow(
+		"3D Poly Renderer",
+        	SDL_WINDOWPOS_CENTERED,
+        	SDL_WINDOWPOS_CENTERED,
+        	screenW, screenH,
+        	SDL_WINDOW_SHOWN
+	);
+ 
+	renderer = SDL_CreateRenderer(mainWin, 0, SDL_RENDERER_SOFTWARE);
+
+ 
+	SDL_Delay(3000);
+	SDL_DestroyRenderer(renderer);
+    	SDL_DestroyWindow(mainWin);
+    	SDL_Quit();
+    	return 0;
+}
